@@ -81,7 +81,10 @@ Daily compounded interest:
 
 Difference: $0.17
 
-These illustrative results will be independently verified in Excel.
+The calculations were verified in Excel using the workbook
+Monthly_vs_Daily_Interest.xlsx. Monthly interest was $40.00,
+while daily compounded interest over 30 days was $39.83.
+The monthly model produced $0.17 more interest in this example.
 
 Justification: Monthly interest is easier to explain and implement while providing a transparent approximation of repayment costs. Actual issuer calculations may differ.
 
