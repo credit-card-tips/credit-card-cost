@@ -1,4 +1,3 @@
-
 # Credit Card Repayment Model Specification
 
 ## Inputs
@@ -28,13 +27,13 @@ All monetary calculations will use consistent cent rounding. The future calculat
 
 1. Default: The greater of $40 or 1% of the statement balance plus interest and fees, capped at the statement balance. Fees are assumed to be zero.
 
-2. FCAC-style: The greater of $25 or 2% of the opening balance, capped at the statement balance.
+2. FCAC-style: The greater of $40 or 2% of the opening balance, capped at the statement balance. This is an adapted percentage-based rule using the updated $40 floor, rather than the FCAC calculator's original benchmark inputs.
 
 3. Custom: The greater of a user-selected dollar floor or percentage of the opening balance, capped at the statement balance.
 
-The FCAC-style and custom rules remain subject to faculty confirmation.
+All minimum payments are rounded to the nearest cent.
 
-Justification: Minimum payment calculations vary across credit card issuers. The updated $40 default floor reflects faculty feedback and includes new monthly expenses.
+Justification: Minimum payment calculations vary across credit card issuers. Professor Li recommended using a $40 floor because it reflects the minimum used by more banks and is unlikely to be a binding constraint for most borrowers with high balances.
 
 ## Repayment Strategies
 
@@ -203,7 +202,8 @@ Calculations will be verified against an independently developed reference sprea
 
 - Professor Li's Credit Card Education Website RA Work Guide, December 11, 2026.
 - Professor Li's additional feedback and worked example concerning new monthly expenses.
+- Professor Li's confirmation of the $40 minimum payment floor.
 - Experian: https://www.experian.com/blogs/ask-experian/how-is-your-credit-card-minimum-payment-calculated
 - CFPB: https://www.consumerfinance.gov/ask-cfpb/what-is-a-daily-periodic-rate-on-a-credit-card-en-46/
 
-Status: Draft for faculty review and approval.
+Status: Updated following faculty feedback. Draft for final faculty review and approval.
