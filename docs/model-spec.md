@@ -26,23 +26,15 @@ All monetary calculations will use consistent cent rounding. The future calculat
 
 ## Minimum Payment Rules
 
-1. Default: The greater of $40 or 1% of the statement
-balance plus interest and fees, capped at the statement balance.
-Fees are assumed to be zero.
+1. Default: The greater of $40 or 1% of the statement balance plus interest and fees, capped at the statement balance. Fees are assumed to be zero.
 
-2. FCAC-style: The greater of $25 or 2% of the opening
-balance, capped at the statement balance.
+2. FCAC-style: The greater of $25 or 2% of the opening balance, capped at the statement balance.
 
-3. Custom: The greater of a user-selected dollar floor
-or percentage of the opening balance, capped at the
-statement balance.
+3. Custom: The greater of a user-selected dollar floor or percentage of the opening balance, capped at the statement balance.
 
-The FCAC-style and custom rules remain subject to faculty
-confirmation.
+The FCAC-style and custom rules remain subject to faculty confirmation.
 
-Justification: Minimum payment calculations vary across
-credit card issuers. The updated $40 default floor reflects
-faculty feedback and includes new monthly expenses.
+Justification: Minimum payment calculations vary across credit card issuers. The updated $40 default floor reflects faculty feedback and includes new monthly expenses.
 
 ## Repayment Strategies
 
@@ -53,31 +45,29 @@ faculty feedback and includes new monthly expenses.
 | Fixed amount | Greater of the fixed amount or required minimum |
 | Lock in first minimum | First month's minimum payment |
 
-All payments are capped at the statement balance.
-A warning will appear if the locked payment falls below
-the current minimum.
+All payments are capped at the statement balance. A warning will appear if the locked payment falls below the current minimum.
 
 ## Balance Update
 
 Monthly interest:
-I = Opening balance × Monthly interest rate
+
+I = round(Opening balance × Monthly interest rate, 2)
 
 Statement balance:
+
 S = Opening balance + New monthly charges + Interest
 
 Default minimum payment:
-M = min(S, max(40, 0.01 × S + I))
+
+M = min(S, round(max(40, 0.01 × S + I), 2))
 
 Ending revolving balance:
+
 B = S - Payment
 
-Interest is calculated on the balance carried over from
-the previous month. New monthly expenses are included
-in the statement balance before payment and begin
-accruing interest once carried over.
+Interest is calculated on the balance carried over from the previous month. New monthly expenses are included in the statement balance before payment and begin accruing interest once carried over.
 
-Calculations stop when the ending balance reaches zero
-or after 600 months.
+Calculations stop when the ending balance reaches zero or after 600 months.
 
 ## Example With New Monthly Expenses
 
@@ -90,7 +80,7 @@ Example provided by Professor Li:
 - Minimum payment floor: $40
 - Fees: $0
 
-Month 1:
+### Month 1
 
 Interest = 2,000 × 0.02 = $40.00
 
@@ -100,8 +90,21 @@ Minimum payment = max(40, 25.40 + 40) = $65.40
 
 Ending revolving balance = 2,540 - 65.40 = $2,474.60
 
-The example illustrates how credit card debt can increase
-despite making the minimum payment each month.
+### Results After 12 Months
+
+| Calculation | Amount |
+|---|---:|
+| Starting balance | $2,000.00 |
+| Total new expenses | $6,000.00 |
+| Total interest | $1,085.66 |
+| Total payments | $1,699.35 |
+| Ending revolving balance | $7,386.31 |
+
+Verification:
+
+$2,000.00 + $6,000.00 + $1,085.66 - $1,699.35 = $7,386.31
+
+The example illustrates how credit card debt can increase despite making the minimum payment each month. Continued spending and accumulating interest cause the revolving balance to increase.
 
 ## Target Repayment Period
 
@@ -126,17 +129,16 @@ Example assumptions:
 - No payments or additional purchases
 
 Monthly interest:
+
 2,000 × (0.24 / 12) = $40.00
 
 Daily compounded interest:
+
 2,000 × ((1 + 0.24 / 365)^30 - 1) = $39.83
 
 Difference: $0.17
 
-The calculations were verified in Excel using the workbook
-Monthly_vs_Daily_Interest.xlsx. Monthly interest was $40.00,
-while daily compounded interest over 30 days was $39.83.
-The monthly model produced $0.17 more interest in this example.
+The calculations were verified in Excel using the workbook Monthly_vs_Daily_Interest.xlsx. Monthly interest was $40.00, while daily compounded interest over 30 days was $39.83. The monthly model produced $0.17 more interest in this example.
 
 Justification: Monthly interest is easier to explain and implement while providing a transparent approximation of repayment costs. Actual issuer calculations may differ.
 
@@ -187,9 +189,9 @@ Justification: Input limits prevent invalid calculations and unrealistic repayme
 - Total amount paid
 - Monthly repayment schedule
 - Warning messages
-- Statement Balance
+- Statement balance
 
-Each monthly schedule will include starting balance, interest, minimum payment, actual payment, new purchases, ending balance, and cumulative interest.
+Each monthly schedule will include starting balance, new purchases, interest, statement balance, minimum payment, actual payment, ending revolving balance, and cumulative interest.
 
 ## Implementation
 
@@ -200,6 +202,7 @@ Calculations will be verified against an independently developed reference sprea
 ## References
 
 - Professor Li's Credit Card Education Website RA Work Guide, December 11, 2026.
+- Professor Li's additional feedback and worked example concerning new monthly expenses.
 - Experian: https://www.experian.com/blogs/ask-experian/how-is-your-credit-card-minimum-payment-calculated
 - CFPB: https://www.consumerfinance.gov/ask-cfpb/what-is-a-daily-periodic-rate-on-a-credit-card-en-46/
 
