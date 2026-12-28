@@ -26,11 +26,23 @@ All monetary calculations will use consistent cent rounding. The future calculat
 
 ## Minimum Payment Rules
 
-1. Default: The greater of $25 or 1% of the opening balance plus interest, capped at the amount owed.
-2. FCAC-style: The greater of $25 or 2% of the opening balance, capped at the amount owed.
-3. Custom: The greater of a user-selected dollar floor or percentage of the opening balance, capped at the amount owed.
+1. Default: The greater of $40 or 1% of the statement
+balance plus interest and fees, capped at the statement balance.
+Fees are assumed to be zero.
 
-Justification: Minimum payment calculations vary across credit card issuers, so offering multiple rules makes the calculator more flexible and realistic.
+2. FCAC-style: The greater of $25 or 2% of the opening
+balance, capped at the statement balance.
+
+3. Custom: The greater of a user-selected dollar floor
+or percentage of the opening balance, capped at the
+statement balance.
+
+The FCAC-style and custom rules remain subject to faculty
+confirmation.
+
+Justification: Minimum payment calculations vary across
+credit card issuers. The updated $40 default floor reflects
+faculty feedback and includes new monthly expenses.
 
 ## Repayment Strategies
 
@@ -41,15 +53,55 @@ Justification: Minimum payment calculations vary across credit card issuers, so 
 | Fixed amount | Greater of the fixed amount or required minimum |
 | Lock in first minimum | First month's minimum payment |
 
-All payments are capped at the balance plus accrued interest. A warning will appear if the locked payment falls below the current minimum; this treatment requires faculty approval.
+All payments are capped at the statement balance.
+A warning will appear if the locked payment falls below
+the current minimum.
 
 ## Balance Update
 
-Bₜ = Bₜ₋₁ + Iₜ - Pₜ + C
+Monthly interest:
+I = Opening balance × Monthly interest rate
 
-New monthly purchases are added after the payment.
+Statement balance:
+S = Opening balance + New monthly charges + Interest
 
-Calculations stop when the ending balance reaches zero or after 600 months.
+Default minimum payment:
+M = min(S, max(40, 0.01 × S + I))
+
+Ending revolving balance:
+B = S - Payment
+
+Interest is calculated on the balance carried over from
+the previous month. New monthly expenses are included
+in the statement balance before payment and begin
+accruing interest once carried over.
+
+Calculations stop when the ending balance reaches zero
+or after 600 months.
+
+## Example With New Monthly Expenses
+
+Example provided by Professor Li:
+
+- Starting balance: $2,000
+- APR: 24%
+- Monthly interest rate: 2%
+- New monthly expenses: $500
+- Minimum payment floor: $40
+- Fees: $0
+
+Month 1:
+
+Interest = 2,000 × 0.02 = $40.00
+
+Statement balance = 2,000 + 500 + 40 = $2,540.00
+
+Minimum payment = max(40, 25.40 + 40) = $65.40
+
+Ending revolving balance = 2,540 - 65.40 = $2,474.60
+
+The example illustrates how credit card debt can increase
+despite making the minimum payment each month.
 
 ## Target Repayment Period
 
@@ -135,6 +187,7 @@ Justification: Input limits prevent invalid calculations and unrealistic repayme
 - Total amount paid
 - Monthly repayment schedule
 - Warning messages
+- Statement Balance
 
 Each monthly schedule will include starting balance, interest, minimum payment, actual payment, new purchases, ending balance, and cumulative interest.
 
